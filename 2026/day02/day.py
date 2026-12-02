@@ -1,4 +1,5 @@
 # Advent of Code 2026 - Day 2
+from collections import Counter
 
 from advent_of_py import AdventDay
 
@@ -34,15 +35,11 @@ class Day(AdventDay):
 
     def part_2_logic(self, instructions):
         rearranged = ""
-        pos = 0
         instructions = list(instructions)
-        while instructions:
-            ranked = self.waypoints[pos::-1] + self.waypoints[:pos:-1]
-            for r in ranked:
-                if r in instructions:
-                    instructions.remove(r)
-                    rearranged += r
-                    break
+        instructions_counts = Counter(instructions)
+        ranked = self.waypoints[0::-1] + self.waypoints[:0:-1]
+        for r in ranked:
+            rearranged += r * instructions_counts[r]
         return self.get_distance(rearranged)
 
 
