@@ -1,6 +1,5 @@
 # Advent of Code 2025 - Day 9
 
-from functools import lru_cache
 
 from advent_of_py import AdventDay
 

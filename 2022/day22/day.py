@@ -1,5 +1,4 @@
 import re
-from typing import Callable
 
 from advent_of_py import AdventDay
 
