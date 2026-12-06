@@ -19,7 +19,7 @@ class Day(AdventDay):
             for connection in connections:
                 light_map[light_id].append(connection)
                 light_map[connection].append(light_id)
-        return light_map
+        return nx.Graph(light_map)
 
     @staticmethod
     def diamond(x, y, distance):
@@ -40,30 +40,32 @@ class Day(AdventDay):
             point for point, count in counts.items() if count == len(known_coordinates)
         ]
 
-    def part_1_logic(self, light_map):
-        return nx.center(nx.Graph(light_map))[0]
+    def part_1_logic(self, lights):
+        centers = nx.center(lights)
+        if len(centers) != 1:
+            raise Exception("Expected exactly one center")
+        return centers[0]
 
-    def part_2_logic(self, light_map):
+    def part_2_logic(self, lights):
         known_coordinates = {"1": (11, 20), "2": (10, 22), "3": (12, 20)}
         target = "7"
-        if len(light_map) > 9:
+        if len(lights) > 9:
             known_coordinates = {"1": (47, 30), "2": (29, 59), "3": (56, 35)}
             target = "2026"
 
-        graph = nx.Graph(light_map)
-        lights = iter(light_map)
+        lights_iter = iter(lights)
         while (
             len(
                 candidates := self.find_possible_positions(
-                    graph, target, known_coordinates
+                    lights, target, known_coordinates
                 )
             )
             > 1
         ):
-            light = next(lights)
+            light = next(lights_iter)
             if light in known_coordinates:
                 continue
-            possible = self.find_possible_positions(graph, light, known_coordinates)
+            possible = self.find_possible_positions(lights, light, known_coordinates)
             if len(possible) == 1:
                 known_coordinates[light] = possible[0]
 
